@@ -34,6 +34,14 @@ function Settle({ hangout: h }: { hangout: Hangout }) {
 
   return (
     <div className="settle">
+      {/* above the slip, so the switch stays put while the list changes length */}
+      {!h.dutch && s.total > 0 && (
+        <div className="card pad direct">
+          <Switch label={t.payDirect} on={!!h.direct} onChange={(v) => useStore.getState().updateHangout(h.id, { direct: v })} />
+          <p className="muted small">{h.direct ? t.payDirectNote : t.fewestNote}</p>
+        </div>
+      )}
+
       {s.transfers.length === 0 ? (
         <div className="card pad all-square">{s.total > 0 ? `✅ ${t.allSquare}` : t.addFirst}</div>
       ) : (

@@ -40,12 +40,14 @@ export interface Hangout {
   receipts: Receipt[]
   /** split the whole hangout evenly instead of by items */
   dutch?: boolean
+  /** settle as "pay back whoever covered you" instead of the fewest transfers */
+  direct?: boolean
   /** secret key of the synced copy; set once the hangout is shared */
   shareId?: string
 }
 
 /** the hangout fields synced as one unit; receipts sync one by one */
-export type HangoutMeta = Pick<Hangout, 'name' | 'date' | 'dutch' | 'people'>
+export type HangoutMeta = Pick<Hangout, 'name' | 'date' | 'dutch' | 'direct' | 'people'>
 
 // labels live in i18n.ts
 export const SECTIONS: Record<SectionKey, { emoji: string }> = {

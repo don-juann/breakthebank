@@ -68,6 +68,8 @@ export function settle(h: Hangout, people: People): Settlement {
   let cashback = 0
   let skipped = 0
   const net: Record<SectionKey, number> = { event: 0, dining: 0, transport: 0 }
+  // owe[a][b]: what a owes b for the receipts b paid
+  const owe: Record<string, Record<string, number>> = {}
   for (const r of h.receipts) {
     const c = calcReceipt(r, people)
     if (c.total <= 0) continue
@@ -85,6 +87,7 @@ export function settle(h: Hangout, people: People): Settlement {
       if (!sum[id]) continue
       sum[id].spent += c.shares[id]
       sum[id].bySection[r.section] += c.shares[id]
+      if (id !== payer.id) (owe[id] ??= {})[payer.id] = (owe[id][payer.id] ?? 0) + c.shares[id]
     }
   }
   const list = Object.values(sum)
@@ -96,7 +99,23 @@ export function settle(h: Hangout, people: People): Settlement {
     }
   }
   for (const p of list) p.balance = p.paid - p.cashback - p.spent
-  return { total, cashback, each, people: list, transfers: minimizeTransfers(list), skipped }
+  const transfers = h.direct && !h.dutch ? directTransfers(owe) : minimizeTransfers(list)
+  return { total, cashback, each, people: list, transfers, skipped }
+}
+
+/** everyone pays back whoever covered them; debts both ways cancel out */
+function directTransfers(owe: Record<string, Record<string, number>>): Transfer[] {
+  const out: Transfer[] = []
+  const owes: Record<string, number> = {}
+  for (const from in owe)
+    for (const to in owe[from]) {
+      const amount = Math.round(owe[from][to] - (owe[to]?.[from] ?? 0))
+      if (amount <= 0) continue
+      out.push({ from, to, amount, key: `${from}>${to}>${amount}` })
+      owes[from] = (owes[from] ?? 0) + amount
+    }
+  // each person's lines together, biggest debtor first
+  return out.sort((a, b) => owes[b.from] - owes[a.from] || b.amount - a.amount)
 }
 
 function minimizeTransfers(list: PersonSummary[]): Transfer[] {

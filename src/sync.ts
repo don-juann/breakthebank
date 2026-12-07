@@ -49,7 +49,7 @@ const stable = (v: unknown) =>
     x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x,
   )
 
-const metaOf = (h: Hangout): HangoutMeta => ({ name: h.name, date: h.date, dutch: !!h.dutch, people: h.people })
+const metaOf = (h: Hangout): HangoutMeta => ({ name: h.name, date: h.date, dutch: !!h.dutch, direct: !!h.direct, people: h.people })
 const peopleOf = (h: Hangout, friends: Record<string, Person>) =>
   Object.fromEntries(
     h.people.filter((id) => friends[id]).map((id) => {
@@ -67,7 +67,7 @@ const strs = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => ty
 
 const cleanMeta = (v: unknown): HangoutMeta => {
   const m = obj(v)
-  return { name: str(m.name), date: num(m.date) || Date.now(), dutch: m.dutch === true, people: strs(m.people) }
+  return { name: str(m.name), date: num(m.date) || Date.now(), dutch: m.dutch === true, direct: m.direct === true, people: strs(m.people) }
 }
 
 const cleanPeople = (v: unknown): Record<string, Person> =>

@@ -144,6 +144,9 @@ const en = {
   goDutch: 'Go Dutch',
   goingDutch: (v: string) => `Going Dutch · ${v} each`,
   dutchNote: 'Split everything evenly among everyone',
+  payDirect: 'Pay back directly',
+  payDirectNote: 'Everyone pays back whoever covered them. More transfers, easier to follow.',
+  fewestNote: 'Fewest transfers. Some go to a different person than the one who paid for you.',
   skipped: (n: number) =>
     n === 1
       ? "1 receipt has no payer or nobody in it, so it's not counted."
@@ -316,6 +319,9 @@ const kz: Dict = {
   goDutch: 'Тең бөлу',
   goingDutch: (v) => `Тең бөлінді · әркімге ${v}`,
   dutchNote: 'Барлығын бәріне тең бөлу',
+  payDirect: 'Тікелей қайтару',
+  payDirectNote: 'Әркім өзі үшін төлеген адамға қайтарады. Аударым көбірек, бірақ түсінікті.',
+  fewestNote: 'Аударым ең аз. Кейде ақшаны сіз үшін төлеген адамға емес, басқаға жібересіз.',
   skipped: (n) => `${n} чекте төлеуші не қатысушы жоқ, есепке кірмейді.`,
   transfers: 'Аударымдар',
   allSquare: 'Ешкім қарыз емес',

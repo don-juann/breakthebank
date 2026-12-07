@@ -2464,3 +2464,12 @@ input:focus {
 .pair .avatar {
   flex-shrink: 0;
 }
+
+.direct {
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.direct p {
+  margin: 2px 0 0;
+}

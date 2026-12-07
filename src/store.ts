@@ -30,7 +30,7 @@ interface State {
   removeFriend: (id: string) => void
 
   createHangout: (withCrew?: boolean) => string
-  updateHangout: (id: string, patch: Partial<Pick<Hangout, 'name' | 'date' | 'dutch' | 'shareId'>>) => void
+  updateHangout: (id: string, patch: Partial<Pick<Hangout, 'name' | 'date' | 'dutch' | 'direct' | 'shareId'>>) => void
   /** add a hangout someone shared, with the people in it */
   importHangout: (h: Hangout, people: Record<string, Person>) => void
   /** apply changes pulled from the server */
