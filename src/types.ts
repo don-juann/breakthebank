@@ -20,6 +20,8 @@ export interface Item {
   to: string[]
 }
 
+export type ReceiptScan = { kind: 'fiscal'; link: string; total: number } | { kind: 'photo'; subtotal: number | null }
+
 export interface Receipt {
   id: string
   section: SectionKey
@@ -30,6 +32,7 @@ export interface Receipt {
   cashback: number
   items: Item[]
   createdAt: number
+  scan?: ReceiptScan
 }
 
 export interface Hangout {

@@ -12,6 +12,10 @@ import { Sheet } from '../ui/Sheet'
 import { Keypad, Typed, parseTyped, press } from '../ui/Keypad'
 import { IconDining, IconEvent, IconTransport } from '../ui/icons'
 import { toast } from '../ui/toast'
+import { sameFiscal } from '../scan/fiscal'
+import { ScanPanel } from '../scan/ScanPanel'
+import { useScan } from '../scan/useScan'
+import type { ScanDraft } from '../scan/scan'
 
 const KIND_ICON = { event: IconEvent, dining: IconDining, transport: IconTransport }
 
@@ -51,6 +55,28 @@ function AddForm({ hangout: h, onClose }: { hangout: Hangout; onClose: () => voi
     toast(t.added(`${what} · ${tenge(price)}`), { label: t.undo, run: () => useStore.getState().deleteReceipt(h.id, id) })
   }
 
+  const fromScan = ({ scan: found, ...draft }: ScanDraft) => {
+    const st = useStore.getState()
+    const fresh = st.hangouts.find((x) => x.id === h.id)
+    const dup = found.kind === 'fiscal' && fresh?.receipts.find((r) => r.scan?.kind === 'fiscal' && sameFiscal(r.scan.link, found.link))
+    onClose()
+    if (dup) {
+      toast(t.alreadyAdded)
+      return openReceipt(dup.id)
+    }
+    const items = draft.items.map((it) => ({ ...it, id: uid() }))
+    const name = title.trim() || draft.title || sec.name
+    const id = st.addReceipt(h.id, { section: 'dining', title: name, payerId: payer, members, service: draft.service, items, scan: found })
+    usePrefs.getState().set({ lastKind: kind, lastPayer: payer })
+    openReceipt(id)
+  }
+  const scan = useScan(fromScan)
+
+  const paste = async () => {
+    const text = await navigator.clipboard.readText().catch(() => '')
+    void scan.link(text)
+  }
+
   return (
     <div className="add">
       <Segmented
@@ -81,6 +107,7 @@ function AddForm({ hangout: h, onClose }: { hangout: Hangout; onClose: () => voi
           ]}
         />
       )}
+      {itemize && <ScanPanel state={scan.state} onPhoto={(f) => void scan.photo(f)} onPaste={paste} onCancel={scan.cancel} />}
       {kind !== 'transport' && (
         <input className="field" placeholder={sec.placeholder} value={title} onChange={(e) => setTitle(e.target.value)} />
       )}

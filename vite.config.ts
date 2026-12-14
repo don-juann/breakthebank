@@ -61,6 +61,13 @@ export default defineConfig(({ command, mode }) => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
           navigateFallbackDenylist: [/^\/api\//],
+          runtimeCaching: [
+            {
+              urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/npm\/(tesseract\.js|tesseract\.js-core|@tesseract\.js-data)\b/,
+              handler: 'CacheFirst',
+              options: { cacheName: 'ocr-engine', expiration: { maxEntries: 20 } },
+            },
+          ],
         },
       }),
     ],

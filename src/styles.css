@@ -2473,3 +2473,135 @@ input:focus {
 .direct p {
   margin: 2px 0 0;
 }
+
+.scan {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scan-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-align: left;
+}
+
+.scan-btn svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: var(--accent-ink);
+}
+
+.scan-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.scan-title {
+  font-weight: 650;
+  font-size: 16px;
+}
+
+.badge.beta {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.badge.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.scan-paste {
+  align-self: flex-start;
+  padding: 6px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.scan-failed {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scan-busy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.scan-stage {
+  font-weight: 650;
+}
+
+.scan-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fill);
+  overflow: hidden;
+}
+
+.scan-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.scan-bar.loose span {
+  width: 35%;
+  animation: scan-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes scan-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+
+.scan-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 2px 0 10px;
+  font-size: 13px;
+}
+
+.scan-ok {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.scan-note .warn-text {
+  font-size: 13px;
+}
+
+.scan-link {
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

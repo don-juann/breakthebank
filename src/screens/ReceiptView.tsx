@@ -16,6 +16,7 @@ import { Keypad, Typed, parseTyped, press } from '../ui/Keypad'
 import { IconBack, IconClose, IconMore, IconPeople, IconPlus, IconTrash } from '../ui/icons'
 import { jelly, sheetSpring } from '../ui/motion'
 import { toast } from '../ui/toast'
+import { ScanBadge } from '../scan/ScanBadge'
 
 const ORDER: Category[] = ['food', 'drinks', 'dessert', 'other']
 const PICKABLE: Category[] = ['food', 'drinks', 'dessert']
@@ -291,6 +292,7 @@ function DiningReceipt({ onMenu, ...props }: Props & { onMenu: () => void }) {
           value={r.title}
           onChange={(e) => st.updateReceipt(h.id, r.id, { title: e.target.value })}
         />
+        {r.scan && <ScanBadge scan={r.scan} subtotal={c.subtotal} total={c.total} />}
         <PayerAndMembers {...props} />
 
         {groups.length > 0 && (

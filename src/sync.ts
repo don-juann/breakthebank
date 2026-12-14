@@ -1,6 +1,7 @@
 import { useStore, type RemotePatch } from './store'
 import { uid } from './lib/money'
-import { CATEGORIES, SECTION_KEYS, type Category, type Hangout, type HangoutMeta, type Person, type Receipt, type SectionKey } from './types'
+import { api, ApiError } from './lib/api'
+import { CATEGORIES, SECTION_KEYS, type Category, type Hangout, type HangoutMeta, type Person, type Receipt, type ReceiptScan, type SectionKey } from './types'
 
 /**
  * Shared hangouts live in Neon (api/sync.ts). Each phone keeps its own copy and remembers
@@ -78,8 +79,16 @@ const cleanPeople = (v: unknown): Record<string, Person> =>
       .map((p) => [str(p.id), { id: str(p.id), name: str(p.name) || '?', hue: num(p.hue), cashback: num(p.cashback) }]),
   )
 
+const cleanScan = (v: unknown): ReceiptScan | undefined => {
+  const s = obj(v)
+  if (s.kind === 'fiscal' && /^https?:\/\//i.test(str(s.link))) return { kind: 'fiscal', link: str(s.link), total: num(s.total) }
+  if (s.kind === 'photo') return { kind: 'photo', subtotal: typeof s.subtotal === 'number' ? num(s.subtotal) : null }
+  return undefined
+}
+
 const cleanReceipt = (v: unknown): Receipt => {
   const r = obj(v)
+  const scan = cleanScan(r.scan)
   return {
     id: str(r.id),
     section: SECTION_KEYS.includes(r.section as SectionKey) ? (r.section as SectionKey) : 'event',
@@ -97,19 +106,15 @@ const cleanReceipt = (v: unknown): Receipt => {
       category: str(it.category) in CATEGORIES ? (it.category as Category) : 'other',
       to: strs(it.to),
     })),
+    ...(scan ? { scan } : {}),
   }
 }
 
 async function post(body: object): Promise<Reply | number> {
   try {
-    const res = await fetch('/api/sync', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    })
-    return res.ok ? await res.json() : res.status
-  } catch {
-    return 0
+    return await api<Reply>('/api/sync', { method: 'POST', body: JSON.stringify(body) })
+  } catch (e) {
+    return e instanceof ApiError ? e.status : 0
   }
 }
 

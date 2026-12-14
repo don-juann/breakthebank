@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
+    "test": "node --test \"src/**/*.test.ts\" \"api/**/*.test.ts\"",
     "preview": "vite preview --host",
     "icons": "pwa-assets-generator"
   },
@@ -14,9 +15,12 @@
     "motion": "^14.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zustand": "^5.0.16"
+    "tesseract.js": "^7.0.0",
+    "zustand": "^5.0.16",
+    "zxing-wasm": "^3.1.9"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/assets-generator": "^2.0.0",
